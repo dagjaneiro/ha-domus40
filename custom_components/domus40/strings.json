@@ -1,0 +1,55 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to EFAPEL Domus40 Home Server",
+        "description": "Enter the local IP address and login credentials for your Domus40 Home Server (HsAPI).",
+        "data": {
+          "host": "Home Server IP / Host",
+          "port": "Port",
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure EFAPEL Domus40 Home Server",
+        "description": "Update the local address or credentials for your Domus40 Home Server.",
+        "data": {
+          "host": "Home Server IP / Host",
+          "port": "Port",
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate EFAPEL Domus40",
+        "description": "Your Domus40 Home Server credentials need to be updated.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the Domus40 Home Server. Check the IP, port (default 8080), and local network.",
+      "invalid_auth": "Invalid Domus40 username or password.",
+      "unknown": "Unexpected error communicating with the Domus40 Home Server."
+    },
+    "abort": {
+      "already_configured": "This Domus40 Home Server is already configured.",
+      "reauth_successful": "Re-authentication succeeded.",
+      "reconfigure_successful": "Configuration updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "EFAPEL Domus40 Options",
+        "data": {
+          "invert_direction": "Invert blind open/close direction (0% = Open)",
+          "scan_interval": "Polling interval (seconds)"
+        }
+      }
+    }
+  }
+}
