@@ -73,6 +73,9 @@ class Domus40BlindCover(Domus40DeviceEntity, CoverEntity):
         device = self._device
         if device is None or not device.regulator_state:
             return None
+        pos = self.current_cover_position
+        if pos is not None and pos >= 100:
+            return False
         state = device.regulator_state.lower()
         target = "goingdown" if self.coordinator.invert_direction else "goingup"
         return state == target
@@ -83,6 +86,9 @@ class Domus40BlindCover(Domus40DeviceEntity, CoverEntity):
         device = self._device
         if device is None or not device.regulator_state:
             return None
+        pos = self.current_cover_position
+        if pos is not None and pos <= 0:
+            return False
         state = device.regulator_state.lower()
         target = "goingup" if self.coordinator.invert_direction else "goingdown"
         return state == target
